@@ -1,0 +1,516 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>會員專區 - 毛小孩咖啡店</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #52796f;
+      --primary-dark: #354f52;
+      --secondary: #84a98c;
+      --bg: #f6f8f5;
+      --card-bg: #ffffff;
+      --text-main: #2f3e46;
+      --text-muted: #52635d;
+      --border: #dce5de;
+      --danger: #c14953;
+      --shadow: 0 8px 24px rgba(47, 62, 70, 0.08);
+      --radius: 18px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Noto Sans TC', sans-serif;
+      background-color: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+      padding-bottom: 60px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* 頂部導覽列 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+    }
+
+    .nav-links a:hover, .nav-links a.active {
+      color: var(--primary);
+      font-weight: 700;
+    }
+
+    .nav-cta {
+      background-color: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+    }
+
+    .page-header {
+      padding: 36px 0 24px;
+    }
+
+    .page-header h1 {
+      font-size: 2rem;
+      color: var(--primary-dark);
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      color: var(--text-muted);
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 24px;
+      margin-bottom: 24px;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: #f6f8f5;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .btn {
+      display: inline-block;
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 20px;
+      border-radius: 12px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--primary-dark);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--danger);
+      padding: 6px 14px;
+      font-size: 0.9rem;
+    }
+
+    .alert {
+      padding: 12px 16px;
+      border-radius: 10px;
+      margin-bottom: 16px;
+      font-weight: 500;
+      display: none;
+    }
+
+    .alert.error {
+      display: block;
+      background: #fdecea;
+      color: #a12622;
+      border: 1px solid #f5c2c0;
+    }
+
+    .alert.success {
+      display: block;
+      background: #eaf4ec;
+      color: #255d36;
+      border: 1px solid #b7dec1;
+    }
+
+    .member-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .pet-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 16px;
+      margin-top: 16px;
+    }
+
+    .pet-card {
+      background: #f6f8f5;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .pet-card h3 {
+      color: var(--primary-dark);
+      font-size: 1.15rem;
+    }
+
+    .pet-meta {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-brand">🐾 毛小孩咖啡店</a>
+      <div class="nav-links">
+        <a href="index.html">回首頁</a>
+        <a href="calc.html">鮮食計算機</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="copy.html">打卡產生器</a>
+        <a href="member.html" class="active">會員專區</a>
+        <a href="tel:0900000000" class="nav-cta">📞 立即訂位</a>
+      </div>
+    </div>
+  </nav>
+
+  <main class="container">
+    <div class="page-header">
+      <h1>🐾 會員專區</h1>
+      <p>登入後即可管理專屬的「我的毛孩」資料，換帳號不會看到別人的毛孩喔！</p>
+    </div>
+
+    <div id="alertBox" class="alert"></div>
+
+    <!-- 未登入：登入 / 註冊區塊 -->
+    <section id="authSection" class="card">
+      <div class="tabs">
+        <button type="button" class="tab-btn active" id="tabLogin">會員登入</button>
+        <button type="button" class="tab-btn" id="tabRegister">註冊新帳號</button>
+      </div>
+
+      <form id="authForm">
+        <div class="form-group">
+          <label for="email">Email 帳號</label>
+          <input type="email" id="email" placeholder="example@mail.com" required>
+        </div>
+        <div class="form-group">
+          <label for="password">密碼（至少 4 個字元）</label>
+          <input type="password" id="password" placeholder="請輸入密碼" required minlength="4">
+        </div>
+        <button type="submit" class="btn" id="authSubmitBtn">登入</button>
+      </form>
+    </section>
+
+    <!-- 已登入：我的毛孩管理區塊 -->
+    <section id="memberSection" class="hidden">
+      <div class="card">
+        <div class="member-bar">
+          <div>
+            <strong>目前登入帳號：</strong><span id="userEmail"></span>
+          </div>
+          <button type="button" class="btn btn-outline" id="logoutBtn">登出</button>
+        </div>
+
+        <h2 style="margin-bottom: 14px; color: var(--primary-dark);">新增我的毛孩</h2>
+        <form id="petForm">
+          <div class="form-group">
+            <label for="petName">毛孩名字</label>
+            <input type="text" id="petName" placeholder="例如：豆漿" required>
+          </div>
+          <div class="form-group">
+            <label for="petSpecies">種類</label>
+            <select id="petSpecies" required>
+              <option value="狗">狗</option>
+              <option value="貓">貓</option>
+              <option value="其他">其他</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petSize">體型</label>
+            <select id="petSize" required>
+              <option value="小型">小型</option>
+              <option value="中型">中型</option>
+              <option value="大型">大型</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="petNotes">備註（選填，例如過敏食材或個性）</label>
+            <textarea id="petNotes" rows="2" placeholder="例如：不吃牛肉、喜歡跟人撒嬌"></textarea>
+          </div>
+          <button type="submit" class="btn">＋ 新增毛孩</button>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2 style="color: var(--primary-dark);">我的毛孩清單</h2>
+        <div id="petList" class="pet-grid"></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    let authMode = 'login';
+
+    const alertBox = document.getElementById('alertBox');
+    const authSection = document.getElementById('authSection');
+    const memberSection = document.getElementById('memberSection');
+    const tabLogin = document.getElementById('tabLogin');
+    const tabRegister = document.getElementById('tabRegister');
+    const authSubmitBtn = document.getElementById('authSubmitBtn');
+    const authForm = document.getElementById('authForm');
+    const petForm = document.getElementById('petForm');
+    const petList = document.getElementById('petList');
+    const userEmailSpan = document.getElementById('userEmail');
+    const logoutBtn = document.getElementById('logoutBtn');
+
+    function showAlert(message, type = 'error') {
+      alertBox.textContent = message;
+      alertBox.className = `alert ${type}`;
+    }
+
+    function clearAlert() {
+      alertBox.className = 'alert';
+      alertBox.textContent = '';
+    }
+
+    tabLogin.addEventListener('click', () => {
+      authMode = 'login';
+      tabLogin.classList.add('active');
+      tabRegister.classList.remove('active');
+      authSubmitBtn.textContent = '登入';
+      clearAlert();
+    });
+
+    tabRegister.addEventListener('click', () => {
+      authMode = 'register';
+      tabRegister.classList.add('active');
+      tabLogin.classList.remove('active');
+      authSubmitBtn.textContent = '註冊並登入';
+      clearAlert();
+    });
+
+    async function checkMe() {
+      try {
+        const res = await fetch('/api/me');
+        const data = await res.json();
+        if (data.user) {
+          userEmailSpan.textContent = data.user.email;
+          authSection.classList.add('hidden');
+          memberSection.classList.remove('hidden');
+          loadPets();
+        } else {
+          authSection.classList.remove('hidden');
+          memberSection.classList.add('hidden');
+        }
+      } catch (err) {
+        showAlert('無法連線到伺服器，請確認伺服器有啟動。');
+      }
+    }
+
+    authForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const email = document.getElementById('email').value;
+      const password = document.getElementById('password').value;
+      const endpoint = authMode === 'login' ? '/api/login' : '/api/register';
+
+      const res = await fetch(endpoint, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, password }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showAlert(data.error || '操作失敗');
+        return;
+      }
+
+      authForm.reset();
+      showAlert(authMode === 'login' ? '登入成功！' : '註冊成功！', 'success');
+      checkMe();
+    });
+
+    logoutBtn.addEventListener('click', async () => {
+      await fetch('/api/logout', { method: 'POST' });
+      clearAlert();
+      showAlert('已登出帳號', 'success');
+      checkMe();
+    });
+
+    async function loadPets() {
+      const res = await fetch('/api/pets');
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert(data.error || '讀取毛孩失敗');
+        return;
+      }
+
+      if (data.pets.length === 0) {
+        petList.innerHTML = '<p style="color: var(--text-muted);">目前還沒有新增任何毛孩喔！</p>';
+        return;
+      }
+
+      petList.innerHTML = data.pets
+        .map(
+          (pet) => `
+          <div class="pet-card">
+            <div>
+              <h3>🐾 ${escapeHtml(pet.name)}</h3>
+              <div class="pet-meta">種類：${escapeHtml(pet.species)} ｜ 體型：${escapeHtml(pet.size)}</div>
+              ${pet.notes ? `<p style="margin-top: 6px; font-size: 0.92rem;">備註：${escapeHtml(pet.notes)}</p>` : ''}
+            </div>
+            <div>
+              <button type="button" class="btn btn-danger" onclick="deletePet(${pet.id})">刪除</button>
+            </div>
+          </div>
+        `
+        )
+        .join('');
+    }
+
+    petForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      clearAlert();
+      const name = document.getElementById('petName').value;
+      const species = document.getElementById('petSpecies').value;
+      const size = document.getElementById('petSize').value;
+      const notes = document.getElementById('petNotes').value;
+
+      const res = await fetch('/api/pets', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ name, species, size, notes }),
+      });
+      const data = await res.json();
+
+      if (!res.ok) {
+        showAlert(data.error || '新增失敗');
+        return;
+      }
+
+      petForm.reset();
+      showAlert('已新增毛孩資料！', 'success');
+      loadPets();
+    });
+
+    async function deletePet(id) {
+      clearAlert();
+      const res = await fetch(`/api/pets/${id}`, { method: 'DELETE' });
+      const data = await res.json();
+      if (!res.ok) {
+        showAlert(data.error || '刪除失敗');
+        return;
+      }
+      showAlert('已刪除毛孩資料', 'success');
+      loadPets();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    checkMe();
+  </script>
+</body>
+</html>

@@ -317,6 +317,112 @@
       margin: 0 auto;
     }
 
+    /* 頂部導覽列 */
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+      padding: 12px 0;
+    }
+
+    .navbar-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-brand {
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--primary-dark);
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .nav-links a {
+      text-decoration: none;
+      color: var(--text-main);
+      font-size: 0.95rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+
+    .nav-links a:hover {
+      color: var(--primary);
+    }
+
+    .nav-cta {
+      background-color: var(--primary);
+      color: #fff !important;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-weight: 700 !important;
+    }
+
+    .nav-cta:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* 圖片展示區 */
+    .gallery-section {
+      margin-top: 40px;
+    }
+
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .gallery-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      transition: transform 0.2s;
+    }
+
+    .gallery-card:hover {
+      transform: translateY(-4px);
+    }
+
+    .gallery-card img {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      display: block;
+    }
+
+    .gallery-caption {
+      padding: 14px 18px;
+    }
+
+    .gallery-caption h3 {
+      font-size: 1.05rem;
+      color: var(--primary-dark);
+      margin-bottom: 4px;
+    }
+
+    .gallery-caption p {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+    }
+
     /* 行動裝置響應式調整 */
     @media (max-width: 768px) {
       header {
@@ -347,6 +453,20 @@
   </style>
 </head>
 <body>
+
+  <!-- 頂部導覽列 -->
+  <nav class="navbar">
+    <div class="container navbar-inner">
+      <a href="index.html" class="nav-brand">🐾 毛小孩咖啡店</a>
+      <div class="nav-links">
+        <a href="calc.html">鮮食計算機</a>
+        <a href="lookup.html">成分查詢</a>
+        <a href="copy.html">打卡產生器</a>
+        <a href="member.html">會員專區</a>
+        <a href="tel:0900000000" class="nav-cta">📞 立即訂位</a>
+      </div>
+    </div>
+  </nav>
 
   <!-- 1. 最上面：店名、介紹、營業時間、預約電話 -->
   <header>
@@ -475,6 +595,39 @@
                 <span class="menu-price">$180</span>
               </li>
             </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 圖片展示區 -->
+    <section class="gallery-section">
+      <div class="section-header">
+        <h2 class="section-title">店內寫真與價目一覽</h2>
+      </div>
+
+      <div class="gallery-grid">
+        <article class="gallery-card">
+          <img src="photo.png" alt="毛小孩咖啡店店內環境">
+          <div class="gallery-caption">
+            <h3>🌿 舒適友善空間</h3>
+            <p>寬敞明亮的森林系座位，讓飼主與毛孩都能自在放鬆。</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="price.png" alt="毛小孩咖啡店價目表">
+          <div class="gallery-caption">
+            <h3>📋 透明價目表</h3>
+            <p>毛孩鮮食與精品咖啡餐點價格一目了然，安心點餐。</p>
+          </div>
+        </article>
+
+        <article class="gallery-card">
+          <img src="care.png" alt="毛孩用餐與照護小叮嚀">
+          <div class="gallery-caption">
+            <h3>💚 用心照護細節</h3>
+            <p>嚴選天然食材與貼心用餐守則，守護毛孩每一口健康。</p>
           </div>
         </article>
       </div>
